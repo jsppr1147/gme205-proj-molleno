@@ -1,0 +1,26 @@
+{
+  "station": {"station_id": "Enter 4 CHARACTER STATION ID HERE", "lat": "LAT", "lon": "LON", "height": "ELLIP HEIGHT"},
+  "paths": {"input": "input", "output": "output"},
+  "processing": {
+    "signals": {
+      "G": ["S1", "S2"],
+      "E": ["S1", "S5", "S7"]},
+    "decimate_s": 15,
+    "el_min": 5.0,
+    "el_max": 15.0,
+    "poly_order": 3,
+    "rh_min": 0.5,
+    "rh_max": 20.0,
+    "rh_step": 0.005,
+    "max_gap_s": 120
+  },
+  "sectors": [
+    {"name": "AZIMUTH CATEGORY", "az_min": 0.0, "az_max": 360.0}
+  ],
+  "qc": {
+    "min_points": 30,
+    "min_amplitude": 7.0,
+    "min_p2n": 3.0,
+    "rh_range": [5.0, 10.0]
+  }
+}
