@@ -1,2 +1,11 @@
 GME 205 Project: GNSSIR Processing
 
+##commit logs
+First commit: 
+1. Created a constants.py for storing the constants needed for calculations like GPS time, speed of light, earth rotation speed.
+2. Created signals.py for storing the GNSS signal definition (it uses the constant of lightspeed for computation of wavelengths).
+3. Created arc.py for storing the satellite arc properties. (there are no qc and methods inside) imports #1 and #2 for these script.
+4. Created qc_rules for setting a policy like a blue print which each reflector height retrieval should pass before getting marked as accepted. Implements 5 rules. Thresholds live here (and in config).
+5. Created assessment.py for combining the rule outcomes with a trail for checking what rules i passed or failed.
+6. Created result.py for simply showing the outcome. simple plain record. 
+
