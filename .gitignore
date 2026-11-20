@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+input/obs/*
+input/nav/*
+input/snr/*
+output/*
+!input/obs/.gitkeep
+!input/nav/.gitkeep
+!input/snr/.gitkeep
+!output/.gitkeep
