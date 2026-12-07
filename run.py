@@ -33,7 +33,7 @@ def find_nav(nav_dir: Path, day: date) -> list[Path]:
     files: list[Path] = []
     for delta in (-1, 0, 1):
         d = day + timedelta(days=delta)
-        files += sorted(nav_dir.glob(f"*{d.timetuple().tm_yday:03d}0.{d.year % 100:02d}[nNhH]"))
+        files += sorted(nav_dir.glob(f"*{d.timetuple().tm_yday:03d}0.{d.year % 100:02d}[nNhHlL]"))
     return files
 
 

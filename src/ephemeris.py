@@ -63,7 +63,7 @@ def parse_nav(path: str | Path) -> list[BroadcastRecord]:
     version = float(lines[0][:9])
     start = next(i for i, ln in enumerate(lines) if "END OF HEADER" in ln) + 1
     suffix = path.suffix.lower()
-    default_sys = "E" if (suffix.endswith("h") or suffix == ".hnav") else "G"
+    default_sys = "E" if (suffix.endswith("l") or suffix == ".lnav") else "G"
 
     records: list[BroadcastRecord] = []
     i = start
