@@ -10,4 +10,7 @@ First commit:
 5. Created assessment.py for combining the rule outcomes with a trail for checking what rules i passed or failed.
 6. Created result.py for simply showing the outcome. simple plain record. 
 7. Updated ephemeris.py
+8. Added sector.py for sector identification, like which sector is which (if land, water or not the AOI)
+9. Updated arc_builder.py, added methods for creating satellite arc for processing.
+10. Updated config.py for 
 
