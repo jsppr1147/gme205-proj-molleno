@@ -15,4 +15,5 @@ First commit:
 10. Updated config.py for loading the settings before processing.
 11. Pipeline.py simply process the one day of arc. 
 12. Updated, records.py which contains the contract between the processing and storage for reporting. 
+13. added report.py for the plot and summary
 
