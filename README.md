@@ -16,4 +16,5 @@ First commit:
 11. Pipeline.py simply process the one day of arc. 
 12. Updated, records.py which contains the contract between the processing and storage for reporting. 
 13. added report.py for the plot and summary
+14. Added rinex.py for parsing rinex files
 
