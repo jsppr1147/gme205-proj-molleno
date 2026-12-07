@@ -57,3 +57,22 @@ class ArcRecord:
 
 
 RECORD_COLUMNS: list[str] = [f.name for f in fields(ArcRecord)]
+
+# --- Output column sets (subsets of ArcRecord fields) ---------------------
+# Accepted-only CSV: one row per accepted arc.
+ACCEPTED_COLUMNS: list[str] = [
+    "year", "doy", "mjd", "prn", "constellation", "signal",
+    "az", "el_min", "el_max", "rh", "amplitude", "p2n",
+    "refl_lat", "refl_lon", "refl_height",
+]
+
+# All-arcs CSV: fixed part. Per-rule P/F columns are appended at write time
+# (from rule_values), so adding a rule in qc_rules.py needs no change here.
+ALL_ARCS_COLUMNS: list[str] = [
+    "year", "doy", "mjd", "prn", "constellation", "signal",
+    "az", "el_min", "el_max", "rh", "amplitude", "p2n", "accepted",
+]
+
+_missing = set(ACCEPTED_COLUMNS + ALL_ARCS_COLUMNS) - set(RECORD_COLUMNS)
+if _missing:
+    raise ValueError(f"output columns not in ArcRecord: {sorted(_missing)}")

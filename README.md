@@ -19,4 +19,6 @@ First commit:
 14. Added rinex.py for parsing rinex files
 15. added station.py for station id and position of the site and converting of this to az/el for the gnssir computation
 16. added store.py and run.py for tables and complete running for multiple days.
+17. Updated records.py to create subset for columns accepted and rejected.
+18.
 
