@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 GME 205 Project: GNSSIR Processing
 
 ##commit logs
@@ -9,3 +10,9 @@ First commit:
 5. Created assessment.py for combining the rule outcomes with a trail for checking what rules i passed or failed.
 6. Created result.py for simply showing the outcome. simple plain record. 
 
+=======
+GmE 205 Project: GNSSIR using broadcast ephemeris
+
+##commit logs
+1. File structure added. /input, /output, /src
+>>>>>>> 7a771ed1b33be2d9e07b8cebb90feb446cd5f49a

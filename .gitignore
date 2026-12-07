@@ -1,6 +1,17 @@
 .venv/
 __pycache__/
+<<<<<<< HEAD
 .pytest_cache/
 /input
 /output
 config.json
+=======
+input/obs/*
+input/nav/*
+input/snr/*
+output/*
+!input/obs/.gitkeep
+!input/nav/.gitkeep
+!input/snr/.gitkeep
+!output/.gitkeep
+>>>>>>> 7a771ed1b33be2d9e07b8cebb90feb446cd5f49a
