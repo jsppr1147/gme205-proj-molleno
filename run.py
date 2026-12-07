@@ -17,7 +17,7 @@ from src.config import Config
 from src.ephemeris import Broadcast
 from src.pipeline import GnssIRProcessor
 from src.report import export_geojson, plot_rh, summary
-from src.store import ResultStore
+from src.store import ResultStore, write_tables
 
 ROOT = Path(__file__).resolve().parent
 
@@ -39,7 +39,7 @@ def find_nav(nav_dir: Path, day: date) -> list[Path]:
 
 def write_outputs(results: pd.DataFrame, config: Config, orbit: str) -> None:
     out = config.output_dir
-    results.to_csv(out / "results.csv", index=False)
+    write_tables(results, out)
     text = summary(results)
     (out / "report.txt").write_text(text + "\n")
     plot_rh(results, config.station, out / "rh_timeseries.png")
