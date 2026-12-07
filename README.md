@@ -18,5 +18,5 @@ First commit:
 13. added report.py for the plot and summary
 14. Added rinex.py for parsing rinex files
 15. added station.py for station id and position of the site and converting of this to az/el for the gnssir computation
-
+16. added store.py and run.py for tables and complete running for multiple days.
 
