@@ -12,5 +12,6 @@ First commit:
 7. Updated ephemeris.py
 8. Added sector.py for sector identification, like which sector is which (if land, water or not the AOI)
 9. Updated arc_builder.py, added methods for creating satellite arc for processing.
-10. Updated config.py for 
+10. Updated config.py for loading the settings before processing.
+11. Pipeline.py simply process the one day of arc. 
 
