@@ -41,5 +41,19 @@ class ArcRecord:
 
 
     @classmethod
-    def from_parts (cls):
-        pass  # TODO: implement this method to create an ArcRecord from SatArc, RHResult, and ArcAssessment
+    def from_parts(cls, station_id: str, year: int, doy: int, orbit_source: str,
+                   arc: SatArc, result: RHResult, assessment: ArcAssessment) -> "ArcRecord":
+        """Assemble a record from an arc, its retrieval result and its QC decision."""
+        return cls(
+            station=station_id, year=year, doy=doy, mjd=arc.mjd, prn=arc.prn,
+            constellation=arc.constellation, signal=arc.signal, arc_id=arc.arc_id,
+            direction=arc.direction, sector=arc.sector, az=arc.az_mean,
+            el_min=arc.el_min, el_max=arc.el_max, n_points=arc.n_points,
+            rh=result.rh, amplitude=result.amplitude, p2n=result.p2n,
+            refl_lat=result.refl_lat, refl_lon=result.refl_lon, refl_height=result.refl_height,
+            orbit_source=orbit_source, accepted=assessment.accepted,
+            failed_rules=",".join(assessment.failed_rules), rule_values=assessment.rule_values_json(),
+        )
+
+
+RECORD_COLUMNS: list[str] = [f.name for f in fields(ArcRecord)]

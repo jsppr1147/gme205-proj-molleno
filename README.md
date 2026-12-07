@@ -14,4 +14,5 @@ First commit:
 9. Updated arc_builder.py, added methods for creating satellite arc for processing.
 10. Updated config.py for loading the settings before processing.
 11. Pipeline.py simply process the one day of arc. 
+12. Updated, records.py which contains the contract between the processing and storage for reporting. 
 
