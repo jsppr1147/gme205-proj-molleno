@@ -17,4 +17,6 @@ First commit:
 12. Updated, records.py which contains the contract between the processing and storage for reporting. 
 13. added report.py for the plot and summary
 14. Added rinex.py for parsing rinex files
+15. added station.py for station id and position of the site and converting of this to az/el for the gnssir computation
+
 
