@@ -8,3 +8,5 @@ output/*
 !input/nav/.gitkeep
 !input/snr/.gitkeep
 !output/.gitkeep
+demo.py
+config.json

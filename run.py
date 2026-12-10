@@ -39,7 +39,7 @@ def find_nav(nav_dir: Path, day: date) -> list[Path]:
 
 def write_outputs(results: pd.DataFrame, config: Config, orbit: str) -> None:
     out = config.output_dir
-    write_tables(results, out)
+    write_tables(results, out, config.station.station_id)
     text = summary(results)
     (out / "report.txt").write_text(text + "\n")
     plot_rh(results, config.station, out / "rh_timeseries.png")
