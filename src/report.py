@@ -36,12 +36,13 @@ def summary(df: pd.DataFrame) -> str:
     return "\n".join(out)
 
 
-def plot_rh(df: pd.DataFrame, station: Station, path: Path) -> None:
+def plot_rh(df: pd.DataFrame, station: Station, path: Path, accepted_only: bool = True) -> None:
     """RH vs time (axis inverted so higher water plots up); right axis = ellipsoidal water height."""
     fig, ax = plt.subplots(figsize=(11, 4.5))
     t = pd.to_datetime(df["mjd"], unit="D", origin="1858-11-17")
     ok = df["accepted"]
-    ax.scatter(t[~ok], df.loc[~ok, "rh"], s=8, c="lightgrey", label="rejected")
+    if not accepted_only:
+        ax.scatter(t[~ok], df.loc[~ok, "rh"], s=8, c="lightgrey", label="rejected")
     ax.scatter(t[ok], df.loc[ok, "rh"], s=10, c="tab:blue", label="accepted")
     ax.invert_yaxis()
     ax.set_ylabel("Reflector height RH (m)")
