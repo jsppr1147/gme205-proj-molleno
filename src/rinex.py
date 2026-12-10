@@ -1,80 +1,104 @@
-"""RINEX observation reader that streams SNR (S-type observables) only."""
+"""RINEX 3.x observation reader that streams SNR (S-type observables) only."""
 from __future__ import annotations
 
-
 from datetime import datetime
-from math import ceil
 from pathlib import Path
 
 import pandas as pd
 
 from .constants import GPS_EPOCH
-from .signals import SIGNALS
+from .signals import SIGNALS, TRACKING_PRIORITY
+
+
+def _select_columns(obs_types: dict[str, list[str]],
+                    wanted: dict[str, list[str]]) -> dict[str, list[tuple[int, str]]]:
+    """Per system, pick ONE observation column per wanted band: {sys: [(column, signal label)]}."""
+    picks: dict[str, list[tuple[int, str]]] = {}
+    for sys_, bands in wanted.items():
+        types = obs_types.get(sys_, [])
+        chosen: list[tuple[int, str]] = []
+        for band in bands:
+            order = TRACKING_PRIORITY.get((sys_, band), "")
+            candidates = []
+            for k, code in enumerate(types):
+                if len(code) == 3 and code[:2] == band:
+                    rank = order.index(code[2]) if code[2] in order else len(order)
+                    candidates.append((rank, k))
+            if candidates:
+                _, k = min(candidates)
+                chosen.append((k, SIGNALS[(sys_, band)][0]))
+        picks[sys_] = chosen
+    return picks
 
 
 def read_obs_snr(path: str | Path, wanted: dict[str, list[str]],
                  decimate_s: float | None = None) -> pd.DataFrame:
-    """Stream SNR observations from a RINEX 2.x obs file (memory-safe for 1 Hz files).
+    """Stream SNR observations from a RINEX 3.x obs file (memory-safe for 1 Hz files).
 
     Args:
-        path: RINEX observation file.
-        wanted: constellation letter -> SNR codes to keep, e.g. {"G": ["S1", "S2"], "E": ["S1", "S7"]}.
+        path: RINEX 3 observation file (mixed or single system).
+        wanted: constellation letter -> SNR band codes, e.g. {"G": ["S1", "S2"], "E": ["S1", "S7"]}.
+            For each band the best available tracking code (S1C, S2L, ...) is used.
         decimate_s: keep only epochs within 0.5 s of a multiple of this interval (None = keep all).
 
     Returns:
         DataFrame with columns t_gps (s since GPS epoch), sat ('G05'), signal ('L1'), snr_db (dB-Hz).
-        Receiver time is assumed to be GPS time.
+        Epoch times are taken as GPS time (GPS or GAL time system in the header).
     """
     rows: list[tuple[float, str, str, float]] = []
-    obs_types: list[str] = []
+    obs_types: dict[str, list[str]] = {}
+    current: str | None = None
+    time_system = ""
     with open(path, errors="replace") as fh:
         for line in fh:
             label = line[60:].strip()
-            if label == "RINEX VERSION / TYPE" and not line[:9].strip().startswith("2"):
-                raise ValueError("Only RINEX 2.x observation files are supported.")
-            if label == "# / TYPES OF OBSERV":
-                obs_types += line[6:60].split()
+            if label == "RINEX VERSION / TYPE" and not line[:9].strip().startswith("3"):
+                raise ValueError("Only RINEX 3.x observation files are supported.")
+            if label == "SYS / # / OBS TYPES":
+                if line[0] != " ":                 # first line of a system; others continue it
+                    current = line[0]
+                    obs_types[current] = []
+                if current is not None:
+                    obs_types[current] += line[7:60].split()
+            if label == "TIME OF FIRST OBS":
+                time_system = line[48:51].strip()
             if label == "END OF HEADER":
                 break
-        n_lines = ceil(len(obs_types) / 5)
+        if time_system not in ("", "GPS", "GAL"):
+            raise ValueError(f"Unsupported time system '{time_system}' (expected GPS).")
+        picks = _select_columns(obs_types, wanted)
 
         for line in fh:
+            if not line.startswith(">"):
+                continue
             try:
-                flag, nsat = int(line[26:29]), int(line[29:32])
+                flag, nsat = int(line[31]), int(line[32:35])
             except ValueError:
                 continue
-            if flag > 1:                      # event record: skip its header lines
+            if 2 <= flag <= 5:                    # event record: skip its header lines
                 for _ in range(nsat):
                     next(fh, None)
                 continue
-            yy = int(line[0:3])
-            t0 = datetime(yy + (2000 if yy < 80 else 1900), int(line[3:6]), int(line[6:9]),
-                          int(line[9:12]), int(line[12:15]))
-            t_gps = (t0 - GPS_EPOCH).total_seconds() + float(line[15:26])
-
-            raw = line[32:68].ljust(36)
-            while len(raw) < 3 * nsat:        # satellite list continuation lines
-                raw += next(fh).rstrip("\n")[32:68].ljust(36)
-            sats = [raw[k:k + 3] for k in range(0, 3 * nsat, 3)]
+            t0 = datetime(int(line[2:6]), int(line[7:9]), int(line[10:12]),
+                          int(line[13:15]), int(line[16:18]))
+            t_gps = (t0 - GPS_EPOCH).total_seconds() + float(line[18:29])
 
             if decimate_s:
                 off = abs(t_gps / decimate_s - round(t_gps / decimate_s)) * decimate_s
-                if off > 0.5:                 # epoch not on the decimation grid: skip its data lines
-                    for _ in range(nsat * n_lines):
+                if off > 0.5:                     # epoch not on the decimation grid
+                    for _ in range(nsat):
                         next(fh, None)
                     continue
 
-            for s in sats:
-                block = [next(fh, "").rstrip("\n").ljust(80) for _ in range(n_lines)]
-                sys_ = s[0] if s[0] != " " else "G"
-                keep = wanted.get(sys_)
-                if not keep:
+            for _ in range(nsat):                 # one data line per satellite
+                data = next(fh, "")
+                sys_ = data[:1]
+                columns = picks.get(sys_)
+                if not columns:
                     continue
-                sat = f"{sys_}{int(s[1:3]):02d}"
-                for k, code in enumerate(obs_types):
-                    if code not in keep or (sys_, code) not in SIGNALS:
-                        continue
-                    field = block[k // 5][(k % 5) * 16:(k % 5) * 16 + 14].strip()
+                sat = f"{sys_}{int(data[1:3]):02d}"
+                for k, signal in columns:
+                    field = data[3 + 16 * k: 3 + 16 * k + 14].strip()
                     if field and float(field) > 0.0:
-                        rows.append((t_gps, sat, SIGNALS[(sys_, code)][0], float(field)))
+                        rows.append((t_gps, sat, signal, float(field)))
     return pd.DataFrame(rows, columns=["t_gps", "sat", "signal", "snr_db"])

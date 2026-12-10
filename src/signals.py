@@ -13,6 +13,18 @@ SIGNALS: dict[tuple[str, str], tuple[str, float]] = {
     ("E", "S5"): ("E5a", 1176.45e6),
     ("E", "S7"): ("E5b", 1207.14e6),
 }
+
+# RINEX 3 tracking-channel preference per (system, band), best first. Only one
+# observation per band is read; otherwise S1C and S1W would both become 'L1'.
+TRACKING_PRIORITY: dict[tuple[str, str], str] = {
+    ("G", "S1"): "CSLXPWY",
+    ("G", "S2"): "LXSCWPYD",
+    ("G", "S5"): "QXI",
+    ("E", "S1"): "CXABZ",
+    ("E", "S5"): "QXI",
+    ("E", "S7"): "QXI",
+}
+
 SIGNAL_FREQ: dict[str, float] = {label: freq for label, freq in SIGNALS.values()}
 CONSTELLATION_NAMES: dict[str, str] = {"G": "GPS", "E": "Galileo"}
 
