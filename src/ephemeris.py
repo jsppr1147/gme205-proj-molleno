@@ -97,6 +97,11 @@ def parse_nav(path: str | Path) -> list[BroadcastRecord]:
         ))
     return records
 
+def header_system(path: str | Path) -> str:
+    """Satellite-system letter in a RINEX 3 nav header ('M' = mixed, 'G', 'E', ...)."""
+    first = Path(path).read_text(errors="replace").splitlines()[0]
+    return first[40:41].strip()
+
 class Broadcast(Ephemeris):
     """Satellite positions from broadcast Keplerian elements (ICD-GPS-200 algorithm)."""
 

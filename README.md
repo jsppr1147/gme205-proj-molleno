@@ -21,5 +21,5 @@ First commit:
 16. added store.py and run.py for tables and complete running for multiple days.
 17. Updated records.py to create subset for columns accepted and rejected.
 18. Updated run.py for the navigation parsing
-19.
+19. Added header check for navigation files in ephemeris.py
 
