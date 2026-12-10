@@ -24,4 +24,5 @@ First commit:
 19. Added header check for navigation files in ephemeris.py
 20. Updated ephemeris on navigation file tracking and some changes on output file name.
 21. MajorUpdate on rinex.py and signals.py for processing only rinex 3 files.(old version is for rinex2s)
+22. MinorUpdate on plotting.
 
