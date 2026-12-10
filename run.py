@@ -71,6 +71,9 @@ def main(argv: list[str] | None = None) -> None:
             print(f"{year}-{doy:03d}: missing obs or nav file, skipped")
             continue
         ephemeris = Broadcast.from_files(nav)
+        sats = ephemeris.satellites()
+        by_sys = {s: sum(x[0] == s for x in sats) for s in sorted({x[0] for x in sats})}
+        print(f"{year}-{doy:03d}: nav satellites {by_sys}")
         records = GnssIRProcessor(config, ephemeris).process_day(year, doy, obs, force=args.force)
         store.save_day(config.station.station_id, year, doy, ephemeris.source, records)
         n_ok = sum(r.accepted for r in records)

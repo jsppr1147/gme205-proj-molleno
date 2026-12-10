@@ -22,4 +22,5 @@ First commit:
 17. Updated records.py to create subset for columns accepted and rejected.
 18. Updated run.py for the navigation parsing
 19. Added header check for navigation files in ephemeris.py
+20. Updated ephemeris on navigation file tracking and some changes on output file name.
 

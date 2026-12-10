@@ -78,10 +78,10 @@ def all_arcs_table(df: pd.DataFrame) -> pd.DataFrame:
     return pd.concat([out, flags.fillna("")], axis=1)
 
 
-def write_tables(df: pd.DataFrame, directory: str | Path) -> tuple[Path, Path]:
+def write_tables(df: pd.DataFrame, directory: str | Path, station: str) -> tuple[Path, Path]:
     """Write accepted.csv and all_arcs.csv into `directory`."""
     directory = Path(directory)
-    acc_path, all_path = directory / "accepted.csv", directory / "all_arcs.csv"
+    acc_path, all_path = directory / f"{station}_accepted.csv", directory / f"{station}_all_arcs.csv"
     accepted_table(df).to_csv(acc_path, index=False)
     all_arcs_table(df).to_csv(all_path, index=False)
     return acc_path, all_path

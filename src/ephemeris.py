@@ -61,9 +61,9 @@ def parse_nav(path: str | Path) -> list[BroadcastRecord]:
     path = Path(path)
     lines = path.read_text(errors="replace").splitlines()
     version = float(lines[0][:9])
+    if version < 3.0:
+        raise ValueError(f"{path.name}: only RINEX 3.x navigation files are supported.")
     start = next(i for i, ln in enumerate(lines) if "END OF HEADER" in ln) + 1
-    suffix = path.suffix.lower()
-    default_sys = "E" if (suffix.endswith("l") or suffix == ".lnav") else "G"
 
     records: list[BroadcastRecord] = []
     i = start
@@ -72,14 +72,10 @@ def parse_nav(path: str | Path) -> list[BroadcastRecord]:
         if not line.strip():
             i += 1
             continue
-        if version >= 3.0:
-            sys_ = line[0]
-            sat = f"{sys_}{int(line[1:3]):02d}"
-            nlines, offset = (4 if sys_ in "RS" else 8), 4
-        else:
-            sys_ = default_sys
-            sat = f"{sys_}{int(line[0:2]):02d}"
-            nlines, offset = 8, 3
+        
+        sys_ = line[0]
+        sat = f"{sys_}{int(line[1:3]):02d}"
+        nlines, offset = (4 if sys_ in "RS" else 8), 4
         block = [ln.ljust(80) for ln in lines[i:i + nlines]]
         i += nlines
         if sys_ not in MU or len(block) < nlines:
