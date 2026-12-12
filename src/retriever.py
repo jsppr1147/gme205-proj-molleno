@@ -51,12 +51,16 @@ class RHRetriever(Retriever):
         x = np.sin(np.radians(arc.el))
         fringe = self._detrend(x, 10.0 ** (arc.snr_db / 20.0), p.poly_order)
 
+        # Map candidate reflector heights (RH) to angular frequencies `omega` (rad per unit sin(el)).
+        # Since spatial frequency f = 2 * RH / lambda, angular frequency omega = 2 * pi * f.
         omega = 2.0 * np.pi * (2.0 * self._grid / arc.wavelength)   # angular frequency in x
         power = lombscargle(np.ascontiguousarray(x), np.ascontiguousarray(fringe), omega)
         k = int(np.argmax(power))
         rh = float(self._grid[k])
         p2n = float(power[k] / power.mean())
 
+        # Fit a sinusoid (A*sin(omega_k*x) + B*cos(omega_k*x)) at the winning frequency `omega[k]`
+        # via linear least squares to recover the true physical fringe amplitude sqrt(A^2 + B^2) in V/V.
         design = np.column_stack((np.sin(omega[k] * x), np.cos(omega[k] * x)))
         ab, *_ = np.linalg.lstsq(design, fringe, rcond=None)
         amplitude = float(np.hypot(ab[0], ab[1]))
