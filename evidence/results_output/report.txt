@@ -1,0 +1,17 @@
+Orbit source: broadcast
+  arcs: 1569   accepted: 415 (26.4%)   rejected: 1154
+  failed rules (an arc can fail several):
+    InSectorRule: 973
+    RHRangeRule: 606
+    MinAmplitudeRule: 165
+    MinP2NRule: 46
+    MinPointsRule: 30
+  per day (accepted / total):
+    2024-197: 53 / 201
+    2024-198: 41 / 219
+    2024-199: 71 / 229
+    2024-200: 56 / 232
+    2024-201: 62 / 232
+    2024-202: 68 / 222
+    2024-203: 64 / 234
+  accepted RH: mean 5.839 m, std 0.543 m

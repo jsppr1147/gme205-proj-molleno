@@ -43,7 +43,7 @@ gme205-proj-molleno/
 │   ├── pipeline.py         # GnssIRProcessor: orchestrates one day
 │   └── report.py           # summary, daily table, plots, GeoJSON
 ├── input/{obs,nav,snr}/    # data (git-ignored); snr/ is a rebuildable cache
-├── output/                 # results (git-ignored)
+├── output/                 # results (displayed: updated)
 ├── evidence/               # labelled screenshots of key checks
 ├── config.example.json     # configuration template
 └── requirements.txt
@@ -169,3 +169,4 @@ Method follows Roesler and Larson (2018) and Larson et al. (2013): reflector hei
 21. MajorUpdate on rinex.py and signals.py for processing only rinex 3 files.(old version is for rinex2s)
 22. MinorUpdate on plotting.
 23. README update for submission
+24. Created evidence folder results
