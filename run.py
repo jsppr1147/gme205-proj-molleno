@@ -43,7 +43,7 @@ def write_outputs(results: pd.DataFrame, config: Config, orbit: str) -> None:
     text = summary(results)
     (out / "report.txt").write_text(text + "\n")
     plot_rh(results, config.station, out / "rh_timeseries.png")
-    plot_rh(results, config.station, out / "rh_timeseries.png", accepted_only=True)
+    plot_rh(results, config.station, out / "rh_timeseries.png", accepted_only=False)
     export_geojson(results, out / "reflection_points.geojson")
     print("\n" + text)
 
